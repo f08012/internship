@@ -1,0 +1,9 @@
+
+import random
+import string
+def generate_random_password(length):
+    charset = string.ascii_letters + string.digits + "!@#$%^&*()_+~`|}{[]:;?><,./-="
+    password = ''.join(random.choice(charset) for _ in range(length))
+    return password
+print(generate_random_password(12))
+# Example output: 'aB3$dEf!9Gh@'

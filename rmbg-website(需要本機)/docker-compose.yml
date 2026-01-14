@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  backend:
+    build: ./back
+    ports:
+      - "8000:8000"
+    environment:
+      - HF_API_TOKEN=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
+
+  frontend:
+    image: nginx:alpine
+    volumes:
+      - ./front:/usr/share/nginx/html
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend

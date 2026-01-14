@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>即時匯率轉換工具</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>💱 匯率轉換工具</h1>
+            
+            <div class="form-group">
+                <label for="amount">金額</label>
+                <input 
+                    type="number" 
+                    id="amount" 
+                    placeholder="輸入金額" 
+                    value="1"
+                    min="0"
+                    step="0.01"
+                >
+            </div>
+
+            <div class="currency-group">
+                <div class="form-group">
+                    <label for="from-currency">來源貨幣</label>
+                    <select id="from-currency">
+                        <option value="USD">美元 (USD)</option>
+                        <option value="EUR">歐元 (EUR)</option>
+                        <option value="GBP">英鎊 (GBP)</option>
+                        <option value="JPY">日圓 (JPY)</option>
+                        <option value="AUD">澳元 (AUD)</option>
+                        <option value="CAD">加幣 (CAD)</option>
+                        <option value="CHF">瑞郎 (CHF)</option>
+                        <option value="CNY">人民幣 (CNY)</option>
+                        <option value="SEK">瑞典克朗 (SEK)</option>
+                        <option value="NZD">紐西蘭元 (NZD)</option>
+                        <option value="MXN">墨西哥披索 (MXN)</option>
+                        <option value="SGD">新加坡元 (SGD)</option>
+                        <option value="HKD">港元 (HKD)</option>
+                        <option value="NOK">挪威克朗 (NOK)</option>
+                        <option value="KRW">韓元 (KRW)</option>
+                        <option value="TRY">土耳其里拉 (TRY)</option>
+                        <option value="RUB">俄羅斯盧布 (RUB)</option>
+                        <option value="INR">印度盧比 (INR)</option>
+                        <option value="BRL">巴西雷亞爾 (BRL)</option>
+                        <option value="ZAR">南非蘭特 (ZAR)</option>
+                        <option value="TWD" selected>台幣 (TWD)</option>
+                    </select>
+                </div>
+
+                <button id="swap-btn" class="swap-btn" title="交換貨幣">⇄</button>
+
+                <div class="form-group">
+                    <label for="to-currency">目標貨幣</label>
+                    <select id="to-currency">
+                        <option value="USD">美元 (USD)</option>
+                        <option value="EUR">歐元 (EUR)</option>
+                        <option value="GBP">英鎊 (GBP)</option>
+                        <option value="JPY">日圓 (JPY)</option>
+                        <option value="AUD">澳元 (AUD)</option>
+                        <option value="CAD">加幣 (CAD)</option>
+                        <option value="CHF">瑞郎 (CHF)</option>
+                        <option value="CNY">人民幣 (CNY)</option>
+                        <option value="SEK">瑞典克朗 (SEK)</option>
+                        <option value="NZD">紐西蘭元 (NZD)</option>
+                        <option value="MXN">墨西哥披索 (MXN)</option>
+                        <option value="SGD">新加坡元 (SGD)</option>
+                        <option value="HKD">港元 (HKD)</option>
+                        <option value="NOK">挪威克朗 (NOK)</option>
+                        <option value="KRW">韓元 (KRW)</option>
+                        <option value="TRY">土耳其里拉 (TRY)</option>
+                        <option value="RUB">俄羅斯盧布 (RUB)</option>
+                        <option value="INR">印度盧比 (INR)</option>
+                        <option value="BRL">巴西雷亞爾 (BRL)</option>
+                        <option value="ZAR">南非蘭特 (ZAR)</option>
+                        <option value="TWD" selected>台幣 (TWD)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="result" class="result hidden">
+                <div class="result-content">
+                    <p class="result-text">
+                        <span id="result-amount" class="amount">0</span>
+                        <span id="result-from" class="currency">USD</span>
+                        <span class="equals">=</span>
+                        <span id="result-value" class="amount">0</span>
+                        <span id="result-to" class="currency">TWD</span>
+                    </p>
+                    <p class="exchange-info">
+                        匯率：1 <span id="rate-from">USD</span> = 
+                        <span id="exchange-rate">1.0</span> <span id="rate-to">TWD</span>
+                    </p>
+                    <p class="update-time" id="update-time"></p>
+                </div>
+            </div>
+
+            <div id="error" class="error hidden"></div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>計算中...</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>使用 <a href="https://www.frankfurter.app/" target="_blank">Frankfurter API</a> 提供實時匯率數據</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

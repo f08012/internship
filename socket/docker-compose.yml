@@ -1,0 +1,22 @@
+version: "3.9"
+services:
+  server:
+    build:
+      context: ./server
+    environment:
+      - PORT=3000
+      - CLIENT_ORIGIN=http://localhost:5173
+    ports:
+      - "3000:3000"
+
+  client:
+    build:
+      context: ./client
+    ports:
+      - "5173:80"
+    depends_on:
+      - server
+
+# For live dev with local source mounts (optional), you could override with:
+# docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+# and create a docker-compose.dev.yml that mounts ./server and ./client.

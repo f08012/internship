@@ -1,0 +1,259 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+input[type="number"],
+select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+    font-family: inherit;
+}
+
+input[type="number"]:focus,
+select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+input[type="number"]::placeholder {
+    color: #bbb;
+}
+
+.currency-group {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    margin-bottom: 20px;
+}
+
+.currency-group .form-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.swap-btn {
+    width: 44px;
+    height: 44px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.3s;
+    flex-shrink: 0;
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.swap-btn:hover {
+    background: #764ba2;
+    transform: scale(1.05);
+}
+
+.swap-btn:active {
+    transform: scale(0.95);
+}
+
+.result {
+    background: #f8f9fa;
+    border: 2px solid #e8f5e9;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+    transition: all 0.3s;
+}
+
+.result.hidden {
+    display: none;
+}
+
+.result-content {
+    text-align: center;
+}
+
+.result-text {
+    font-size: 24px;
+    margin-bottom: 12px;
+    color: #333;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    align-items: baseline;
+}
+
+.result-text .amount {
+    font-weight: bold;
+    color: #667eea;
+    font-size: 28px;
+}
+
+.result-text .currency {
+    font-weight: 600;
+    color: #555;
+}
+
+.result-text .equals {
+    color: #999;
+    font-weight: bold;
+}
+
+.exchange-info {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.update-time {
+    color: #999;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.error {
+    background: #ffebee;
+    border: 2px solid #ef5350;
+    border-radius: 8px;
+    padding: 16px;
+    color: #c62828;
+    margin-top: 20px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.error.hidden {
+    display: none;
+}
+
+.loading {
+    display: none;
+    text-align: center;
+    padding: 20px;
+}
+
+.loading.active {
+    display: block;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f0f0f0;
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 10px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+footer {
+    text-align: center;
+    color: white;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+footer a {
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 1px solid white;
+    transition: all 0.3s;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* 響應式設計 */
+@media (max-width: 480px) {
+    .card {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .currency-group {
+        flex-direction: column;
+    }
+
+    .swap-btn {
+        width: 100%;
+        transform: rotate(90deg);
+        margin-bottom: 0;
+        height: 40px;
+    }
+
+    .result-text {
+        font-size: 18px;
+    }
+
+    .result-text .amount {
+        font-size: 22px;
+    }
+}

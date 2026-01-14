@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>遊戲</title>
+  <link rel="stylesheet" href="style.css">
+  <style>body{background:#1a1a1a;color:#e0e0e0;margin:0;padding:24px;font-family:system-ui} .wrap{max-width:1000px;margin:0 auto} .cards{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap} .card{background:#2d2d2d;border:2px solid #4a4a4a;border-radius:6px;padding:12px 8px;min-width:50px;text-align:center;font-size:18px;font-weight:bold} #gameLog{background:#2d2d2d;padding:12px;border-radius:4px;max-height:200px;overflow-y:auto;margin-top:12px} #gameLog>div{padding:4px 0;border-bottom:1px solid #3a3a3a}</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>21 點 — 遊戲中</h1>
+    <p>房間: <strong id="roomIdDisplay">-</strong></p>
+    <p>玩家: <strong id="playerNameDisplay"></strong></p>
+
+    <div style="display:flex;gap:24px">
+      <div style="flex:1">
+        <h3>莊家</h3>
+        <div id="dealerCards" class="cards"></div>
+        <p>點數: <span id="dealerPoints">0</span></p>
+      </div>
+
+      <div style="flex:1">
+        <h3>你</h3>
+        <div id="playerCards" class="cards"></div>
+        <p>點數: <span id="playerPoints">0</span></p>
+        <p>下注: $<span id="currentBet">0</span> 餘額: $<span id="playerBalance">0</span></p>
+      </div>
+    </div>
+
+    <div style="margin-top:12px">
+      <button id="hit" class="btn">要牌</button>
+      <button id="stand" class="btn">停牌</button>
+      <button id="double" class="btn">雙倍</button>
+      <button id="fold" class="btn">棄牌</button>
+    </div>
+
+    <div id="gameLog" style="margin-top:12px"></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

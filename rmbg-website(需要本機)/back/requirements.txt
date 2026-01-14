@@ -1,0 +1,6 @@
+# Python dependencies for background removal API
+fastapi
+uvicorn
+python-multipart
+requests
+python-dotenv

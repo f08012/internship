@@ -1,0 +1,13 @@
+# Elasticsearch data
+elasticsearch/data/*
+!elasticsearch/data/.gitkeep
+
+# Logs
+logs/*
+!logs/.gitkeep
+
+# Environment variables
+.env.local
+
+# Docker
+.docker/

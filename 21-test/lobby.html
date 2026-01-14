@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>21點 — 大廳</title>
+  <link rel="stylesheet" href="style.css">
+  <style>body{padding:24px;font-family:system-ui;background:#1a1a1a;color:#e0e0e0;margin:0} .wrap{max-width:720px;margin:0 auto} input{background:#3a3a3a;color:#e0e0e0;border:1px solid #4a4a4a;padding:8px;border-radius:4px} input:focus{outline:none;border-color:#5a9fd4}</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>大廳</h1>
+    <p>玩家: <strong id="playerNameDisplay"></strong></p>
+
+    <div style="margin-top:12px">
+      <button id="createBtn" class="btn btn-primary">建立房間</button>
+      <button id="joinBtn" class="btn">加入房間</button>
+    </div>
+
+    <div id="joinForm" style="margin-top:12px;display:none">
+      <input id="joinRoomId" placeholder="房間 ID">
+      <button id="confirmJoin" class="btn btn-primary">確認加入</button>
+    </div>
+
+    <div style="margin-top:18px">
+      <button id="back" class="btn">回到登入</button>
+    </div>
+  </div>
+
+  <script src="lobby.js"></script>
+</body>
+</html>

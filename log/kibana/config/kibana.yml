@@ -1,0 +1,28 @@
+server.name: "kibana"
+server.host: "0.0.0.0"
+server.port: 5601
+
+# Elasticsearch configuration
+elasticsearch.hosts: ["http://elasticsearch:9200"]
+
+# Monitoring
+monitoring.ui.container.elasticsearch.enabled: true
+monitoring.kibana.collection.enabled: true
+
+# Logging
+logging.root.level: info
+
+# Security (disabled for local dev)
+xpack.security.enabled: false
+xpack.encryptedSavedObjects.encryptionKey: "min-32-character-long-strong-encryption-key-for-dev"
+
+# UI settings
+server.publicBaseUrl: "http://localhost:5601"
+
+# Performance
+elasticsearch.requestTimeout: 30000
+elasticsearch.pingTimeout: 30000
+
+# Telemetry
+telemetry.enabled: false
+telemetry.optIn: false

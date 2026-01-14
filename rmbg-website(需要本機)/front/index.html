@@ -1,0 +1,56 @@
+<!--
+Simple frontend for an image background removal website.
+
+Features:
+- File input for image upload
+- Button to submit image
+- Show original image preview
+- Show background-removed image preview
+- Call backend API at /remove-bg
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background Remover</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            text-align: center;
+        }
+        img {
+            max-width: 100%;
+            margin-top: 20px;
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Background Remover</h1>
+        <div class="upload-section">
+            <input type="file" id="imageInput" accept="image/*">
+            <button id="submitBtn" onclick="submitImage()">Remove Background</button>
+        </div>
+        
+        <div class="preview-section">
+            <div class="preview-item">
+                <h3>Original Image</h3>
+                <img id="originalImage" style="display:none;" alt="Original">
+            </div>
+            <div class="preview-item">
+                <h3>Result</h3>
+                <img id="resultImage" style="display:none;" alt="Result">
+                <div id="loading" style="display:none;">Processing...</div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

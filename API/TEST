@@ -1,0 +1,138 @@
+from flask import Flask, jsonify, request
+import requests
+
+app = Flask(__name__)
+
+# 常數定義
+EXCHANGE_RATE_API_URL = "https://api.exchangerate.host/latest"
+MISSING_PARAMETER_MESSAGE = "缺少必要的參數"
+INVALID_VALUE_MESSAGE = "無效的數值格式"
+API_ERROR_MESSAGE = "無法取得匯率資料"
+INVALID_CURRENCY_MESSAGE = "不支援的貨幣"
+
+
+def fetch_exchange_rates():
+    """
+    從外部 API 取得最新匯率。
+    
+    Returns:
+        dict: 包含匯率資訊的字典
+        
+    Raises:
+        Exception: 當 API 請求失敗時
+    """
+    try:
+        response = requests.get(EXCHANGE_RATE_API_URL, timeout=5)
+        response.raise_for_status()
+        return response.json()
+    except requests.RequestException as e:
+        raise Exception(f"{API_ERROR_MESSAGE}: {str(e)}")
+
+
+def get_exchange_rate(rates_data, target_currency):
+    """
+    從匯率資料中取得特定貨幣的匯率。
+    
+    Args:
+        rates_data (dict): 包含匯率的字典
+        target_currency (str): 目標貨幣代碼
+        
+    Returns:
+        float: 匯率
+        
+    Raises:
+        KeyError: 當貨幣不在資料中時
+    """
+    try:
+        return rates_data["rates"][target_currency]
+    except KeyError:
+        raise KeyError(f"{INVALID_CURRENCY_MESSAGE}: {target_currency}")
+
+
+def calculate_converted_amount(original_amount, exchange_rate):
+    """
+    計算轉換後的金額。
+    
+    Args:
+        original_amount (float): 原始金額
+        exchange_rate (float): 匯率
+        
+    Returns:
+        float: 轉換後的金額
+    """
+    return original_amount * exchange_rate
+
+
+def validate_request_parameters(value, from_currency, to_currency):
+    """
+    驗證請求參數的有效性。
+    
+    Args:
+        value (str): 金額（字串格式）
+        from_currency (str): 來源貨幣代碼
+        to_currency (str): 目標貨幣代碼
+        
+    Raises:
+        ValueError: 當參數無效時
+        TypeError: 當必要參數缺失時
+    """
+    if not all([value, from_currency, to_currency]):
+        raise TypeError(MISSING_PARAMETER_MESSAGE)
+    
+    try:
+        float(value)
+    except (ValueError, TypeError):
+        raise ValueError(INVALID_VALUE_MESSAGE)
+
+
+@app.route("/convert")
+def convert():
+    """
+    貨幣轉換 API 端點。
+    
+    Query Parameters:
+        value (float): 要轉換的金額
+        from (str): 來源貨幣代碼（暫未使用，保留以符合 API 規格）
+        to (str): 目標貨幣代碼
+        
+    Returns:
+        dict: 包含轉換結果的 JSON 物件
+        
+    Response Examples:
+        Success: {"result": 100.5}
+        Error: {"error": "錯誤訊息"}
+    """
+    try:
+        # 取得並驗證請求參數
+        value_str = request.args.get("value")
+        from_currency = request.args.get("from")
+        to_currency = request.args.get("to")
+        
+        validate_request_parameters(value_str, from_currency, to_currency)
+        
+        # 轉換為浮點數
+        original_amount = float(value_str)
+        
+        # 取得匯率資料
+        rates_data = fetch_exchange_rates()
+        
+        # 取得目標貨幣匯率
+        exchange_rate = get_exchange_rate(rates_data, to_currency)
+        
+        # 計算轉換結果
+        converted_amount = calculate_converted_amount(original_amount, exchange_rate)
+        
+        return jsonify({"result": converted_amount})
+    
+    except TypeError as e:
+        return jsonify({"error": str(e)}), 400
+    except ValueError as e:
+        return jsonify({"error": str(e)}), 400
+    except KeyError as e:
+        return jsonify({"error": str(e)}), 400
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+if __name__ == '__main__':
+    app.run(debug=True)
